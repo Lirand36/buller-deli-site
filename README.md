@@ -3,5 +3,5 @@
 האתר הנוכחי: קובץ סטטי יחיד (`index.html`) עם חנות, עגלה, הזמנה בוואטסאפ ולוח ניהול. זה ה"בנצ'מרק" שממנו משפרים.
 
 - פריסה: Vercel, אתר סטטי (ראו `vercel.json`). כרגע `noindex` עד שיהיה דומיין.
-- גרסת Next.js הקודמת: התג `nextjs-v1` (`git checkout nextjs-v1`). האפיון הישן: `docs/SPEC-nextjs-v1.md`.
+- גרסת Next.js הקודמת: הקומיט `56d4ae3` (`git checkout 56d4ae3`). האפיון הישן: `docs/SPEC-nextjs-v1.md`.
 - הערה: טופס Netlify המוסתר בקובץ לא עובד על Vercel; ההזמנה עצמה נשלחת בוואטסאפ.
