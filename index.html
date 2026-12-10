@@ -300,7 +300,7 @@ footer .bottom button{text-decoration:underline;opacity:.8;font-size:13px}
   "siteTitle": "בולר | קפה, מעדנייה וצלחות שכיף לחלוק",
   "phoneDisplay": "054-6849649",
   "whatsapp": "972546849649",
-  "waGreeting": "היי בולר, אשמח לעזרה",
+  "waGreeting": "היי, אשמח לעזרה עם הזמנה",
   "address": "הגאי 8, יקנעם עילית",
   "hours": "א׳–ה׳ 07:00–22:00\nו׳ 07:00–15:00\nשבת סגור",
   "email": "",
@@ -314,7 +314,7 @@ footer .bottom button{text-decoration:underline;opacity:.8;font-size:13px}
    "text": "#483338"
   },
   "announcements": [
-   "הפתרון שלך לכל אירוח",
+   "מגשי אירוח בהתאמה אישית",
    "איסוף עצמי מהגאי 8, יקנעם עילית",
    "משלוחים ליקנעם והסביבה",
    "הזמינו עד 24 שעות מראש"
@@ -415,7 +415,7 @@ footer .bottom button{text-decoration:underline;opacity:.8;font-size:13px}
   "illus": "ill13",
   "text": "בולר הוא קפה-מעדנייה ומקום של אוכל פשוט וטוב, שנולד מאהבה לרגעים הפשוטים שבחיים, לחקלאות מקומית ולאירוח בסטייל.\nמקום לעצור בו לקפה ומאפה, לחזור אליו בערב לצלחת גבינות ויין – ולקחת הביתה משהו טוב."
  },
- "catsTitle": "מה בא לך?",
+ "catsTitle": "מה בא לכם?",
  "sections": [
   {
    "id": "host",
@@ -1649,7 +1649,7 @@ function render(){
  app.append(renderFooter());
  app.append(h('a',{class:'wa-float',href:waLink(S().waGreeting||''),target:'_blank',rel:'noopener','aria-label':'וואטסאפ'},svg(I.wa,'')));
  app.append(h('div',{class:'scrim',id:'scrim',onclick:closeAll}));
- app.append(h('aside',{class:'drawer',id:'cartDrawer','aria-label':'סל קניות'}));
+ app.append(h('aside',{class:'drawer',id:'cartDrawer','aria-label':'הסל'}));
  app.append(h('aside',{class:'drawer right',id:'menuDrawer'}));
  app.append(h('div',{class:'searchbox',id:'searchBox'}));
  app.append(h('div',{class:'modal',id:'orderModal',role:'dialog'}));
@@ -1681,7 +1681,7 @@ function renderHeader(){
   h('div',{class:'hdr-order'},info,h('button',{class:'btn acc',onclick:()=>{ui.orderModal=true;renderOrderModal();syncOverlays()}},order?'שינוי':'לתחילת הזמנה')),
   h('div',{class:'hdr-icons'},
    h('button',{'aria-label':'חיפוש',onclick:()=>{ui.search=true;syncOverlays();setTimeout(()=>{const i=$('#searchBox input');i&&i.focus()},300)}},svg(I.search)),
-   h('button',{'aria-label':'סל קניות',onclick:()=>{ui.cart=true;renderCart();syncOverlays()}},svg(I.bag),h('span',{class:'badge-count',id:'cartCount'}))
+   h('button',{'aria-label':'הסל',onclick:()=>{ui.cart=true;renderCart();syncOverlays()}},svg(I.bag),h('span',{class:'badge-count',id:'cartCount'}))
   )));
 }
 function renderHeaderCount(){const c=$('#cartCount');if(!c)return;const n=cart.items.reduce((s,i)=>s+i.qty,0);c.textContent=n;c.style.display=n?'grid':'none'}
@@ -1738,7 +1738,7 @@ function renderCollection(main,cid){
  const count=h('span',{style:{color:'var(--muted)',fontSize:'14px'}});
  const draw=()=>{let list=items.filter(p=>(f.min===''||p.price>=+f.min)&&(f.max===''||p.price<=+f.max)&&(!f.avail||p.available!==false));
   if(f.sort==='asc')list=list.slice().sort((a,b)=>a.price-b.price);else if(f.sort==='desc')list=list.slice().sort((a,b)=>b.price-a.price);else if(f.sort==='az')list=list.slice().sort((a,b)=>a.name.localeCompare(b.name,'he'));
-  grid.innerHTML='';list.forEach(p=>grid.append(card(p)));if(!list.length)grid.append(h('div',{class:'empty',style:{gridColumn:'1/-1'}},h('img',{src:src('ill14'),alt:''}),'לא נמצאו מוצרים'));count.textContent=list.length+' מוצרים'};
+  grid.innerHTML='';list.forEach(p=>grid.append(card(p)));if(!list.length)grid.append(h('div',{class:'empty',style:{gridColumn:'1/-1'}},h('img',{src:src('ill14'),alt:''}),'לא נמצאו מוצרים. נסו לשנות את הסינון או לבחור קטגוריה אחרת.'));count.textContent=list.length+' מוצרים'};
  const availChip=h('button',{class:'chip'+(f.avail?' on':''),onclick:()=>{f.avail=!f.avail;availChip.classList.toggle('on',f.avail);draw()}},'במלאי בלבד');
  const colbtns=h('div',{class:'colbtns'},[2,3,4].map(n=>h('button',{class:ui.cols===n?'on':'',onclick:e=>{ui.cols=n;LS.set('buller-cols',n);grid.style.setProperty('--cols',n);colbtns.querySelectorAll('button').forEach(b=>b.classList.remove('on'));e.currentTarget.classList.add('on')}},'▦'+n)));
  main.append(h('div',{class:'wrap'},
@@ -1790,16 +1790,16 @@ function renderFooter(){
     h('div',null,h('h4',null,'דברו איתנו'),h('a',{href:waLink(s.waGreeting),target:'_blank',rel:'noopener'},'וואטסאפ: '+s.phoneDisplay),h('a',{href:'tel:'+s.phoneDisplay.replace(/\D/g,'')},'טלפון: '+s.phoneDisplay),s.email?h('a',{href:'mailto:'+s.email},s.email):null,s.instagram?h('a',{href:s.instagram,target:'_blank',rel:'noopener',dir:'ltr',style:{textAlign:'right'}},'Instagram @'+(s.instagram.replace(/\/+$/,'').split('/').pop()||'')):null,s.facebook?h('a',{href:s.facebook,target:'_blank',rel:'noopener'},'פייסבוק'):null),
     h('div',null,h('h4',null,'להזמנה'),D.categories.slice(0,5).map(c=>h('a',{href:'#c-'+c.id},c.name)),h('a',{href:'#products'},'כל המוצרים')),
     h('div',null,h('h4',null,'מידע'),D.pages.map(p=>h('a',{href:'#page-'+p.id},p.title))))),
-  h('div',{class:'bottom'},h('span',null,'© '+new Date().getFullYear()+' '+s.name+' · '+s.tagline),h('button',{onclick:openAdmin},'ניהול האתר'))));
+  h('div',{class:'bottom'},h('span',null,'© '+new Date().getFullYear()+' '+s.name+' · '+s.tagline))));
 }
 
 /* ============ cart drawer ============ */
 function renderCart(){
  const el=$('#cartDrawer');if(!el)return;const _ob=el.querySelector('.dbody');const _keep=_ob?_ob.scrollTop:0;el.innerHTML='';
  const lines=cartLines();const t=totals();
- el.append(h('div',{class:'dhead'},h('h3',null,'סל קניות ',h('span',{class:'chip',style:{fontSize:'13px',padding:'2px 9px'}},lines.reduce((s,i)=>s+i.qty,0))),h('button',{class:'x','aria-label':'סגירה',onclick:closeAll},svg(I.x))));
+ el.append(h('div',{class:'dhead'},h('h3',null,'הסל ',h('span',{class:'chip',style:{fontSize:'13px',padding:'2px 9px'}},lines.reduce((s,i)=>s+i.qty,0))),h('button',{class:'x','aria-label':'סגירה',onclick:closeAll},svg(I.x))));
  const body=h('div',{class:'dbody'});el.append(body);requestAnimationFrame(()=>{body.scrollTop=_keep});
- if(!lines.length){body.append(h('div',{class:'empty'},h('img',{src:src('ill16'),alt:''}),'הסל עדיין ריק',h('br'),h('br'),h('a',{class:'btn',href:'#products',onclick:closeAll},'לכל המוצרים')));renderHeaderCount();return}
+ if(!lines.length){body.append(h('div',{class:'empty'},h('img',{src:src('ill16'),alt:''}),'הסל עדיין ריק. בחרו קטגוריה ונתחיל.',h('br'),h('br'),h('a',{class:'btn',href:'#products',onclick:closeAll},'לכל המוצרים')));renderHeaderCount();return}
  const upd=line=>{const it=cart.items.find(x=>x.pid===line.pid&&(x.note||'')===(line.note||''));if(it)it.qty=line.qty;cart.items=cart.items.filter(x=>x.qty>0);saveCart();renderCart();renderHeaderCount()};
  lines.forEach(i=>body.append(h('div',{class:'citem'},h('div',{class:'ph'},media(i.p)),
   h('div',null,h('div',{class:'n'},i.p.name),h('div',{class:'s'},money(i.p.price)),i.note?h('div',{class:'s'},'הערה: '+i.note):null,!availOk(i.p)?h('div',{class:'s',style:{color:'var(--rust)',fontWeight:700}},availText(i.p)+' – שנו את מועד ההזמנה'):null),
@@ -1870,7 +1870,7 @@ function renderCheckout(){
    LS.set('buller-customer',v);const b=e.currentTarget;b.disabled=true;b.textContent='שולח את ההזמנה...';err.style.display='none';
    const msg=buildMessage(v).replace(/\*/g,'');
    try{await sendDirect(v,msg);const tot=money(totals().total);cart={items:[],note:'',gift:false};saveCart();renderCart();
-    el.innerHTML='';el.append(h('div',{class:'dhead'},h('h3',null,'ההזמנה התקבלה ✓'),h('button',{class:'x','aria-label':'סגירה',onclick:closeAll},svg(I.x))),h('div',{class:'mbody',style:{textAlign:'center'}},h('img',{src:src('ill19'),alt:'',style:{height:'150px',margin:'0 auto 14px'}}),h('p',{style:{fontSize:'18px',fontWeight:700}},'תודה '+v.name+'! קיבלנו את ההזמנה.'),h('p',null,'סה״כ '+tot+'. נחזור אליך לטלפון '+v.phone+' לאישור ולתיאום התשלום.'),h('button',{class:'btn',style:{marginTop:'14px'},onclick:closeAll},'חזרה לאתר')));
+    el.innerHTML='';el.append(h('div',{class:'dhead'},h('h3',null,'ההזמנה התקבלה ✓'),h('button',{class:'x','aria-label':'סגירה',onclick:closeAll},svg(I.x))),h('div',{class:'mbody',style:{textAlign:'center'}},h('img',{src:src('ill19'),alt:'',style:{height:'150px',margin:'0 auto 14px'}}),h('p',{style:{fontSize:'18px',fontWeight:700}},'תודה '+v.name+'! קיבלנו את ההזמנה.'),h('p',null,'סה״כ '+tot+'. נחזור אליכם לטלפון '+v.phone+' לאישור ולתיאום התשלום.'),h('button',{class:'btn',style:{marginTop:'14px'},onclick:closeAll},'חזרה לאתר')));
    }catch(x){b.disabled=false;b.textContent='שליחת ההזמנה';err.style.display='block';err.innerHTML='';err.append('לא הצלחנו לשלוח כרגע. אפשר לנסות שוב, או ',h('a',{href:waLink(buildMessage(v)),target:'_blank',rel:'noopener',style:{textDecoration:'underline',fontWeight:700}},'לשלוח בוואטסאפ'),'.')}
   }},'שליחת ההזמנה'):null,
   canDirect()?null:  h('a',{class:'btn block',href:waLink(''),target:'_blank',rel:'noopener',onclick:e=>{
@@ -1881,7 +1881,7 @@ function renderCheckout(){
    e.currentTarget.href=waLink(buildMessage(v));
    setTimeout(()=>{el.innerHTML='';el.append(h('div',{class:'dhead'},h('h3',null,'כמעט סיימנו'),h('button',{class:'x','aria-label':'סגירה',onclick:closeAll},svg(I.x))),h('div',{class:'mbody',style:{textAlign:'center'}},h('img',{src:src('ill19'),alt:'',style:{height:'150px',margin:'0 auto 14px'}}),h('p',null,'ההזמנה נפתחה בוואטסאפ עם כל הפרטים. כדי שנקבל אותה – לחצו שם על "שליחה".'),h('p',{class:'mnote'},'לא נפתח וואטסאפ? שלחו לנו הודעה ל-'+S().phoneDisplay),h('div',{style:{display:'flex',gap:'10px',marginTop:'18px'}},h('button',{class:'btn',style:{flex:1},onclick:()=>{cart={items:[],note:'',gift:false};saveCart();renderCart();closeAll();toast('תודה! הסל רוקן')}},'שלחתי – לרוקן את הסל'),h('button',{class:'btn ghost',style:{flex:1},onclick:closeAll},'חזרה לאתר'))))},400);
   }},svg(I.wa,'icon'),'שליחת ההזמנה בוואטסאפ'),
-  h('div',{style:{textAlign:'center',fontSize:'13px',color:'var(--muted)',marginTop:'10px'}},canDirect()?'ההזמנה תישלח אלינו מיד. ללא תשלום באתר – נחזור אליך לאישור.':'ייפתח וואטסאפ עם ההזמנה מוכנה לשליחה ל-'+S().phoneDisplay)));
+  h('div',{style:{textAlign:'center',fontSize:'13px',color:'var(--muted)',marginTop:'10px'}},canDirect()?'ההזמנה תישלח אלינו מיד. ללא תשלום באתר – נחזור אליכם לאישור.':'ייפתח וואטסאפ עם ההזמנה מוכנה לשליחה ל-'+S().phoneDisplay)));
 }
 /* direct order sending: Netlify Forms on the live site (buller.co.il / *.netlify.app) */
 function canDirect(){const hn=location.hostname;if(!/^https?:$/.test(location.protocol))return false;const doms=String(S().siteDomain||'').split(/[\s,]+/).filter(Boolean);return /\.netlify\.app$/.test(hn)||doms.some(d=>hn===d||hn==='www.'+d)}
@@ -1906,7 +1906,7 @@ function buildMessage(c){
 function renderSearch(){
  const el=$('#searchBox');if(!el)return;el.innerHTML='';
  const res=h('div',{class:'sres'});
- const inp=h('input',{type:'search',placeholder:'מה בא לכם?','aria-label':'חיפוש',oninput:()=>{const q=inp.value.trim();res.innerHTML='';if(!q)return;const list=D.products.filter(p=>(p.name+' '+(p.desc||'')).includes(q));list.forEach(p=>res.append(card(p)));if(!list.length)res.append(h('div',{class:'empty',style:{gridColumn:'1/-1'}},'לא נמצאו תוצאות'))}});
+ const inp=h('input',{type:'search',placeholder:'מה בא לכם?','aria-label':'חיפוש',oninput:()=>{const q=inp.value.trim();res.innerHTML='';if(!q)return;const list=D.products.filter(p=>(p.name+' '+(p.desc||'')).includes(q));list.forEach(p=>res.append(card(p)));if(!list.length)res.append(h('div',{class:'empty',style:{gridColumn:'1/-1'}},'לא מצאנו את זה. נסו מילה אחרת, או שלחו לנו הודעה ונעזור.'))}});
  res.addEventListener('click',e=>{if(e.target.closest('a'))closeAll()});
  el.append(h('div',{class:'wrap'},h('div',{style:{display:'flex',gap:'10px',alignItems:'center'}},inp,h('button',{class:'x','aria-label':'סגירה',onclick:closeAll},svg(I.x))),res));
 }
