@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileActionBar from "@/components/MobileActionBar";
+import ScrollEspressoWidget from "@/components/ScrollEspressoWidget";
 import site from "@/content/site.json";
 
 const heebo = Heebo({
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <MobileActionBar />
+        <ScrollEspressoWidget />
       </body>
     </html>
   );
