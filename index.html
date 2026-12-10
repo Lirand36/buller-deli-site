@@ -127,7 +127,8 @@ section.block{padding:60px 0}
 @media (hover:none){.card .quick{opacity:1;transform:none}}
 .card h3{font-size:17px;margin:12px 0 0;font-weight:700;line-height:1.3}
 .card .sub{font-size:14px;color:var(--muted);line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .price{font-weight:700;margin-top:6px}
+.card{display:flex;flex-direction:column}
+.card .price{font-weight:700;margin-top:auto;padding-top:6px}
 .card .when{font-size:13px;font-weight:700;color:var(--rust);margin-top:2px}
 .center{text-align:center;margin-top:34px}
 .values{background:var(--cream);padding:46px 0}
@@ -1734,6 +1735,8 @@ function renderHeader(){
 }
 function renderHeaderCount(){const c=$('#cartCount');if(!c)return;const n=cart.items.reduce((s,i)=>s+i.qty,0);c.textContent=n;c.style.display=n?'grid':'none'}
 
+/* search: whole-word-start matching (so "יין" does not match "מעויין"), tolerant of one Hebrew prefix letter and of ה/ות/ים endings */
+function searchMatch(p,q){const norm=t=>String(t||'').toLowerCase().replace(/[\u0591-\u05c7]/g,'').replace(/[ךםןףץ]/g,c=>({ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'}[c])).replace(/[^\p{L}\p{N}\s]/gu,' ');const words=norm(p.name+' '+(p.desc||'')).split(/\s+/).filter(Boolean);const stem=t=>{const r=t.replace(/(ות|ימ|ה)$/,'');return r.length>=3?r:t};const hit=k=>words.some(w=>w.startsWith(k)||(w.length>k.length&&'והבלמכש'.includes(w[0])&&w.slice(1).startsWith(k)));return norm(q).split(/\s+/).filter(Boolean).every(t=>{const k=stem(t);return hit(k)||(k.length>3&&'והבלמכש'.includes(k[0])&&hit(k.slice(1)))})}
 function card(p){
  const out=p.available===false;
  return h('div',{class:'card'},
@@ -1954,7 +1957,7 @@ function buildMessage(c){
 function renderSearch(){
  const el=$('#searchBox');if(!el)return;el.innerHTML='';
  const res=h('div',{class:'sres'});
- const inp=h('input',{type:'search',placeholder:'מה בא לכם?','aria-label':'חיפוש',oninput:()=>{const q=inp.value.trim();res.innerHTML='';if(!q)return;const list=D.products.filter(p=>(p.name+' '+(p.desc||'')).includes(q));list.forEach(p=>res.append(card(p)));if(!list.length)res.append(h('div',{class:'empty',style:{gridColumn:'1/-1'}},'לא מצאנו את זה. נסו מילה אחרת, או שלחו לנו הודעה ונעזור.'))}});
+ const inp=h('input',{type:'search',placeholder:'מה בא לכם?','aria-label':'חיפוש',oninput:()=>{const q=inp.value.trim();res.innerHTML='';if(!q)return;const list=D.products.filter(p=>searchMatch(p,q));list.forEach(p=>res.append(card(p)));if(!list.length)res.append(h('div',{class:'empty',style:{gridColumn:'1/-1'}},'לא מצאנו את זה. נסו מילה אחרת, או שלחו לנו הודעה ונעזור.'))}});
  res.addEventListener('click',e=>{if(e.target.closest('a'))closeAll()});
  el.append(h('div',{class:'wrap'},h('div',{style:{display:'flex',gap:'10px',alignItems:'center'}},inp,h('button',{class:'x','aria-label':'סגירה',onclick:closeAll},svg(I.x))),res));
 }
