@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בולר | קפה, מעדנייה וצלחות שכיף לחלוק</title>
+<meta name="description" content="בולר – קפה, מעדנייה וצלחות שכיף לחלוק ביקנעם עילית. מאפים, כריכים, ברוסקטות, סלטים ומגשי אירוח להזמנה, לאיסוף או למשלוח. הגיא 8.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="בולר">
+<meta property="og:title" content="בולר | קפה, מעדנייה וצלחות שכיף לחלוק">
+<meta property="og:description" content="בולר – קפה, מעדנייה וצלחות שכיף לחלוק ביקנעם עילית. מאפים, כריכים, ברוסקטות, סלטים ומגשי אירוח להזמנה, לאיסוף או למשלוח. הגיא 8.">
+<meta property="og:url" content="https://buller-deli-site.vercel.app/">
+<meta property="og:image" content="https://buller-deli-site.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#483338">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style id="app-css">
@@ -80,7 +95,7 @@ nav.main a:hover,nav.main a.on{border-color:var(--accent)}
 .slide.art .cap{padding:0 10px}
 .slide.art .art{height:100%;display:flex;align-items:center;justify-content:center;padding:40px 0}
 .slide.art .art img{max-height:100%;max-width:100%;object-fit:contain}
-.slide h1{font-size:clamp(34px,5.4vw,66px);margin:0 0 10px;font-weight:800;line-height:1.1}
+.slide h1,.slide h2{font-size:clamp(34px,5.4vw,66px);margin:0 0 10px;font-weight:800;line-height:1.1}
 .slide p{margin:0 0 26px;font-size:clamp(17px,1.8vw,21px);max-width:460px}
 .slide.photo p{margin-inline:auto}
 @media (max-width:760px){.slide.art .in{grid-template-columns:1fr;grid-template-rows:46% 54%;text-align:center;gap:0}.slide.art .art{order:-1;padding:24px 0 0}.slide.art p{margin-inline:auto}}
@@ -344,6 +359,16 @@ nav.main a{padding:11px 0}
    "14:00–16:00",
    "16:00–19:00"
   ],
+  "slotsByDay": {
+   "5": [
+    "08:00–10:00",
+    "10:00–12:00",
+    "12:00–14:00"
+   ]
+  },
+  "deliveryUntilByDay": {
+   "5": "12:00"
+  },
   "deliveryNote": "הזמנות יש לבצע לפחות 24 שעות מראש. משלוחים לימי שישי עד השעה 12:00.\nלמשלוח לישוב שלא מופיע ברשימה – כתבו לנו בוואטסאפ.",
   "pickupNote": "האיסוף מבית הקפה, בשעות הפתיחה.",
   "deliveryAreas": [
@@ -1620,6 +1645,8 @@ const tagColor=t=>PALETTE[[...String(t)].reduce((s,ch)=>s+ch.charCodeAt(0),0)%6]
 const DAYS=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dlabel=s=>{const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return 'יום '+DAYS[dt.getDay()]+' '+String(d).padStart(2,'0')+'.'+String(m).padStart(2,'0')};
+/* slots offered for a date: per-weekday overrides (S().slotsByDay) and, for delivery, a per-weekday cutoff (S().deliveryUntilByDay) */
+function slotsFor(date,mode){const day=date?new Date(date+'T12:00:00').getDay():null;const by=S().slotsByDay||{};let sl=(day!==null&&by[day])?by[day]:(S().timeSlots||[]);const cut=day!==null&&mode==='delivery'?(S().deliveryUntilByDay||{})[day]:null;if(cut){const mins=t=>{const m=String(t).match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):0};const end=x=>{const p=String(x).match(/(\d{1,2}):(\d{2})/g);return p?mins(p[p.length-1]):0};sl=sl.filter(x=>end(x)<=mins(cut))}return sl}
 function availDates(){const out=[];const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+(+S().leadDays||0));let g=0;while(out.length<(+S().daysAhead||10)&&g++<60){if(!(S().closedDays||[]).includes(d.getDay()))out.push(iso(d));d.setDate(d.getDate()+1)}return out}
 
 /* ============ cart ============ */
@@ -1720,8 +1747,8 @@ function renderHome(main){
   const cur=ui.slide%slides.length;
   slides.forEach((s,i)=>{
    const btn=s.button?h('a',{class:'btn',href:s.link||'#products'},s.button):null;
-   if(s.image)hero.append(h('div',{class:'slide photo'+(i===cur?' on':'')},h('img',{class:'bgimg',src:src(s.image),alt:''}),h('div',{class:'cap'},h('h1',null,s.title),s.subtitle?h('p',null,s.subtitle):null,btn)));
-   else hero.append(h('div',{class:'slide art'+(i===cur?' on':''),style:{background:s.color||'#cccca6'}},h('div',{class:'wrap in'},h('div',{class:'cap'},h('h1',null,s.title),s.subtitle?h('p',null,s.subtitle):null,btn),h('div',{class:'art'},s.illus?h('img',{src:src(s.illus),alt:''}):null))));
+   if(s.image)hero.append(h('div',{class:'slide photo'+(i===cur?' on':'')},h('img',{class:'bgimg',src:src(s.image),alt:''}),h('div',{class:'cap'},h(i===0?'h1':'h2',null,s.title),s.subtitle?h('p',null,s.subtitle):null,btn)));
+   else hero.append(h('div',{class:'slide art'+(i===cur?' on':''),style:{background:s.color||'#cccca6'}},h('div',{class:'wrap in'},h('div',{class:'cap'},h(i===0?'h1':'h2',null,s.title),s.subtitle?h('p',null,s.subtitle):null,btn),h('div',{class:'art'},s.illus?h('img',{src:src(s.illus),alt:''}):null))));
   });
   if(slides.length>1)hero.append(h('div',{class:'dots'},slides.map((s,i)=>h('button',{'aria-label':'שקופית '+(i+1),class:i===cur?'on':'',onclick:()=>go(i)},i+1))));
   main.append(hero);
@@ -1846,7 +1873,7 @@ function renderOrderModal(){
  b.append(h('h3',null,'למתי תרצו את ההזמנה?'),h('div',{class:'scrollx'},dates.map(d=>h('button',{class:'chip'+(tmp.date===d?' on':''),onclick:()=>{tmp.date=d;renderOrderModal()}},dlabel(d)))));
  const lim=cartLines().filter(i=>i.p.avail&&i.p.avail.length);
  if(lim.length)b.append(h('div',{class:'warn',style:{marginTop:'8px'}},lim.map(i=>i.p.name+': '+availText(i.p)).join('\n')));
- const slots=S().timeSlots||[];
+ const slots=slotsFor(tmp.date,tmp.mode);if(tmp.slot&&!slots.includes(tmp.slot))tmp.slot='';
  if(slots.length)b.append(h('h3',null,'באיזו שעה?'),h('div',{class:'scrollx'},slots.map(s=>h('button',{class:'chip'+(tmp.slot===s?' on':''),onclick:()=>{tmp.slot=s;renderOrderModal()}},ltr(s)))));
  if(tmp.mode==='delivery'){
   b.append(h('h3',null,'לאן תרצו את המשלוח?'),h('div',{class:'mnote'},S().deliveryNote||''),
@@ -2076,7 +2103,7 @@ function buildHTML(){
  const json=JSON.stringify(D,null,1).replace(/</g,'\\u003c');
  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
  const SC='scr'+'ipt';
- return '<'+'!doctype html>\n<'+'html lang="he" dir="rtl">\n<'+'head>\n<'+'meta charset="utf-8">\n<'+'meta name="viewport" content="width=device-width, initial-scale=1">\n<'+'title>'+esc(S().siteTitle||S().name)+'<'+'/title>\n<'+'link rel="preconnect" href="https://fonts.googleapis.com">\n<'+'link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">\n<'+'style id="app-css">'+css+'<'+'/style>\n<'+'/head>\n<'+'body>\n<'+'div id="app"><'+'/div>\n<'+'div id="admin"><'+'/div>\n<'+'form name=\"buller-order\" data-netlify=\"true\" netlify-honeypot=\"bot-field\" hidden><'+'input name=\"bot-field\"><'+'input name=\"name\"><'+'input name=\"phone\"><'+'input name=\"address\"><'+'input name=\"delivery\"><'+'input name=\"date\"><'+'input name=\"total\"><'+'textarea name=\"order\"><'+'/textarea><'+'/form>\n<'+SC+' id="brand-assets" type="application/json">'+safe(BRAND)+'<'+'/'+SC+'>\n<'+SC+' id="site-data" type="application/json">\n'+json+'\n<'+'/'+SC+'>\n<'+SC+' id="app-js">'+js+'<'+'/'+SC+'>\n<'+'/body>\n<'+'/html>\n';
+ return '<'+'!doctype html>\n<'+'html lang="he" dir="rtl">\n<'+'head>\n<'+'meta charset="utf-8">\n<'+'meta name="viewport" content="width=device-width, initial-scale=1">\n<'+'title>'+esc(S().siteTitle||S().name)+'<'+'/title>\n'+[...document.head.querySelectorAll('meta[name=description],meta[property^="og:"],meta[name="twitter:card"],meta[name="theme-color"],link[rel~=icon],link[rel="apple-touch-icon"]')].map(function(e){return e.outerHTML}).join('\n')+'\n<'+'link rel="preconnect" href="https://fonts.googleapis.com">\n<'+'link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">\n<'+'style id="app-css">'+css+'<'+'/style>\n<'+'/head>\n<'+'body>\n<'+'div id="app"><'+'/div>\n<'+'div id="admin"><'+'/div>\n<'+'form name=\"buller-order\" data-netlify=\"true\" netlify-honeypot=\"bot-field\" hidden><'+'input name=\"bot-field\"><'+'input name=\"name\"><'+'input name=\"phone\"><'+'input name=\"address\"><'+'input name=\"delivery\"><'+'input name=\"date\"><'+'input name=\"total\"><'+'textarea name=\"order\"><'+'/textarea><'+'/form>\n<'+SC+' id="brand-assets" type="application/json">'+safe(BRAND)+'<'+'/'+SC+'>\n<'+SC+' id="site-data" type="application/json">\n'+json+'\n<'+'/'+SC+'>\n<'+SC+' id="app-js">'+js+'<'+'/'+SC+'>\n<'+'/body>\n<'+'/html>\n';
 }
 function download(name,text,type){const a=h('a',{href:URL.createObjectURL(new Blob([text],{type})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 function exportSite(){download('index.html',buildHTML(),'text/html');toast('הקובץ ירד – העלו אותו לאחסון האתר')}
