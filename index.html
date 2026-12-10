@@ -312,6 +312,14 @@ nav.main a{padding:11px 0}
 .wrap.empty a{display:inline-block;padding:10px 0}
 .x{min-width:44px;min-height:44px;display:inline-grid;place-items:center}
 .logo{min-height:44px}
+/* mobile: 16px form controls (no iOS zoom on focus); smaller WhatsApp button that slides away while scrolling down */
+@media (max-width:700px){
+ input,select,textarea{font-size:16px !important}
+ .wa-float{width:48px;height:48px;bottom:16px;left:14px;transition:transform .25s ease,opacity .25s ease}
+ .wa-float svg{width:26px;height:26px}
+ .wa-float.away{transform:translateY(90px);opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}}
 </style>
 </head>
 <body>
@@ -2108,6 +2116,7 @@ function buildHTML(){
 function download(name,text,type){const a=h('a',{href:URL.createObjectURL(new Blob([text],{type})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 function exportSite(){download('index.html',buildHTML(),'text/html');toast('הקובץ ירד – העלו אותו לאחסון האתר')}
 
+(function(){let last=window.scrollY,tick=false;window.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=window.scrollY,w=document.querySelector('.wa-float');if(!w)return;if(y>last+6&&y>120)w.classList.add('away');else if(y<last-6||y<=120)w.classList.remove('away');last=y})},{passive:true})})();
 render();
 if(location.hash==='#admin')openAdmin();
 })();
