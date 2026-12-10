@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
  *
  * - Scroll updates write SVG attributes straight through refs (rAF-throttled, passive listener),
  *   so scrolling never re-renders React.
- * - Purely decorative: hidden from assistive tech, not focusable, hidden on small screens.
+ * - Purely decorative: hidden from assistive tech, not focusable, on phones it sits above the bottom action bar and ignores touches.
  * - Hover / tap puffs a little steam (skipped for prefers-reduced-motion).
  */
 
@@ -78,7 +78,7 @@ export default function ScrollEspressoWidget() {
       aria-hidden="true"
       onPointerEnter={puff}
       onClick={puff}
-      className="fixed bottom-4 left-4 z-30 hidden w-[112px] select-none transition-transform duration-300 hover:-translate-y-0.5 sm:block"
+      className="pointer-events-none fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-2 z-30 w-[72px] select-none transition-transform duration-300 sm:pointer-events-auto sm:bottom-4 sm:left-4 sm:w-[112px] sm:hover:-translate-y-0.5"
     >
       <svg
         viewBox="0 0 120 150"
