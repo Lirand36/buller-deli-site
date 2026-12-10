@@ -3,9 +3,9 @@ import type { ComponentProps } from "react";
 
 export type ButtonVariant = "dark" | "light" | "outline" | "outlineLight";
 
-const base = "inline-block px-7 text-xs font-bold tracking-[0.18em] transition-colors";
+const base = "inline-block px-7 text-xs font-bold tracking-[0.18em] transition-colors duration-200";
 const variants: Record<ButtonVariant, string> = {
-  dark: "bg-ink py-3.5 text-cream hover:bg-brand-yellow hover:text-ink",
+  dark: "bg-ink py-3.5 text-cream hover:bg-ink/85",
   light: "bg-cream py-3.5 text-ink hover:bg-brand-yellow",
   outline: "border border-ink py-[13px] hover:bg-ink hover:text-cream",
   outlineLight: "border border-cream py-[13px] text-cream hover:bg-cream hover:text-ink",

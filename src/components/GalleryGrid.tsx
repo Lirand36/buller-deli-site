@@ -63,14 +63,14 @@ export default function GalleryGrid({ images }: { images: SiteImage[] }) {
                 openerRef.current = e.currentTarget;
                 setIndex(i);
               }}
-              className="group relative block aspect-[3/4] w-full overflow-hidden bg-sand"
+              className="group lift relative block aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-soft)] bg-sand"
             >
               <Image
                 src={img.src}
                 alt={img.alt}
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover"
               />
             </button>
           </li>

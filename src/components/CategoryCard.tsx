@@ -9,14 +9,14 @@ export default function CategoryCard({ category }: { category: MenuCategory }) {
       href={`/menu#${category.id}`}
       className="group block w-[78vw] shrink-0 snap-start sm:w-[300px]"
     >
-      <div className={`relative h-[380px] overflow-hidden ${img ? "bg-sand" : "bg-brand-yellow"}`}>
+      <div className={`lift relative h-[380px] overflow-hidden rounded-[var(--radius-soft)] ${img ? "bg-sand" : "bg-brand-yellow"}`}>
         {img ? (
           <Image
             src={img.src}
             alt={img.alt}
             fill
             sizes="(min-width: 640px) 300px, 78vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className="object-cover"
           />
         ) : (
           <div className="flex h-full items-center justify-center p-8 text-center text-4xl font-light leading-snug tracking-[0.03em] text-ink">

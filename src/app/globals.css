@@ -3,10 +3,11 @@
 @theme inline {
   --color-cream: #f4eee5;
   --color-sand: #eae2d4;
-  --color-ink: #222222;
+  --color-ink: #2b2723;
   --color-muted: #6b6358;
   --color-brand-yellow: #f2b01e;
-  --color-line: rgb(34 34 34 / 0.13);
+  --color-line: rgb(43 39 35 / 0.13);
+  --radius-soft: 4px;
   --font-sans: var(--font-heebo), system-ui, sans-serif;
 }
 
@@ -25,6 +26,23 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
+}
+
+/* One warm tone across all photos so every page feels like the same place */
+img {
+  filter: saturate(0.94) sepia(0.05) contrast(0.98);
+}
+
+/* Soft lift: a few pixels and a diffuse shadow, like picking a card off the table */
+.lift {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+@media (hover: hover) {
+  .group:hover .lift,
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -14px rgb(43 39 35 / 0.28);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -48,7 +66,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 45s linear infinite;
 }
 
 .marquee:hover .marquee-track {
@@ -94,8 +112,8 @@ body {
     to { clip-path: inset(0); opacity: 1; }
   }
   @keyframes parallax {
-    from { transform: translateY(-4%) scale(1.08); }
-    to { transform: translateY(4%) scale(1.08); }
+    from { transform: translateY(-2%) scale(1.05); }
+    to { transform: translateY(2%) scale(1.05); }
   }
   @keyframes page-in {
     from { opacity: 0; }

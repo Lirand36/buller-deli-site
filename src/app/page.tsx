@@ -100,7 +100,7 @@ export default function Home() {
         </div>
         <ul className="grid gap-5 sm:grid-cols-3">
           {strip.map((img, i) => (
-            <li key={img.src} className={`reveal-img relative aspect-[3/4] overflow-hidden bg-sand ${i === 1 ? "sm:mt-10" : ""}`}>
+            <li key={img.src} className={`reveal-img relative aspect-[3/4] overflow-hidden rounded-[var(--radius-soft)] bg-sand ${i === 1 ? "sm:mt-10" : ""}`}>
               <Image src={img.src} alt={img.alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
             </li>
           ))}
