@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { Heebo } from "next/font/google";
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import site from "@/content/site.json";
+
+const heebo = Heebo({
+  variable: "--font-heebo",
+  subsets: ["hebrew", "latin"],
+  weight: ["200", "300", "400", "500", "700"],
+  display: "swap",
+});
+
+const indexable = process.env.NEXT_PUBLIC_INDEXABLE === "true";
+
+export const metadata: Metadata = {
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
+    : undefined,
+  title: {
+    default: `מאפיית בולר – לחמים, מאפים וקפה איכותי ביקנעם עילית`,
+    template: `%s · בולר`,
+  },
+  description: `${site.tagline} ב${site.address.city}. ארוחות בוקר, סנדוויצ׳ים, מאפים טריים וקפה. ${site.address.street}, ${site.address.city}.`,
+  robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="he" dir="rtl" className={`${heebo.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-cream"
+        >
+          דלגו לתוכן
+        </a>
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
