@@ -1,34 +1,7 @@
-# בולר – אתר
+# בולר – אתר הזמנות (Buller Deli)
 
-אתר מאפיית בולר (הגיא 8, יקנעם עילית). Next.js (App Router) + TypeScript + Tailwind, פריסה ב־Vercel.
-האפיון המלא: [SPEC.md](./SPEC.md).
+האתר הנוכחי: קובץ סטטי יחיד (`index.html`) עם חנות, עגלה, הזמנה בוואטסאפ ולוח ניהול. זה ה"בנצ'מרק" שממנו משפרים.
 
-## הרצה
-
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # בנייה לפרודקשן
-npm run lint
-```
-
-## תוכן
-
-התוכן נערך כקבצים ב־`src/content/`:
-
-- `site.json` – שם, כתובת, טלפון, קישורים, דירוג, ניווט
-- `hours.json` – שעות פתיחה (משמש גם לתג "פתוח עכשיו")
-- `menu.json` – קטגוריות ופריטי התפריט
-- `about.json` – סיפור, נתונים והערת ביקור
-- `images.json` ו־`gallery.json` – מאגר התמונות (קבצים ב־`public/images/`) וסדר הגלריה
-
-## משתני סביבה
-
-| משתנה | ברירת מחדל | תיאור |
-|---|---|---|
-| `NEXT_PUBLIC_INDEXABLE` | `false` | `true` מאפשר אינדוקס במנועי חיפוש. להשאיר `false` עד שיש דומיין |
-| `NEXT_PUBLIC_SITE_URL` | – | כתובת האתר הסופית (canonical, sitemap) |
-
-## הערות
-
-- הפרויקט משתמש ב־Cache Components של Next.js: אין להשתמש ב־`new Date()` או בנתונים משתנים ב־Server Components. חישוב "פתוח עכשיו" נעשה בצד הלקוח.
+- פריסה: Vercel, אתר סטטי (ראו `vercel.json`). כרגע `noindex` עד שיהיה דומיין.
+- גרסת Next.js הקודמת: התג `nextjs-v1` (`git checkout nextjs-v1`). האפיון הישן: `docs/SPEC-nextjs-v1.md`.
+- הערה: טופס Netlify המוסתר בקובץ לא עובד על Vercel; ההזמנה עצמה נשלחת בוואטסאפ.
