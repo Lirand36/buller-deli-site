@@ -190,8 +190,9 @@ buller-deli-site/
 │  │  ├─ site.json              # שם, כתובת, טלפון, קישורים, דירוג
 │  │  ├─ hours.json             # שעות פתיחה
 │  │  ├─ menu.json              # קטגוריות ופריטים
-│  │  ├─ gallery.json           # תמונות ו־alt
-│  │  └─ about.md
+│  │  ├─ images.json            # מאגר תמונות: מזהה → נתיב, alt, מידות
+│  │  ├─ gallery.json           # רשימת מזהי תמונות לגלריה
+│  │  └─ about.json             # סיפור, נתונים והערת ביקור
 │  └─ lib/                      # open-status, schema (JSON-LD), content loaders
 └─ public/images/               # תמונות מקור
 ```

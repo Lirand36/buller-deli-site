@@ -1,0 +1,6 @@
+{
+  "interior": { "src": "/images/interior.webp", "alt": "הדלפק, מכונת האספרסו והחלל הפנימי של בולר", "width": 675, "height": 900 },
+  "table": { "src": "/images/table.webp", "alt": "שולחן עם מבחר מנות ארוחת בוקר וסלטים", "width": 600, "height": 900 },
+  "terrace": { "src": "/images/terrace.webp", "alt": "אזור הישיבה בחוץ של בולר, עם שולחנות ושמשיות", "width": 675, "height": 900 },
+  "sandwich": { "src": "/images/sandwich.webp", "alt": "כריך בבאגט עם ירקות ולצידו כוס לימונדה", "width": 600, "height": 900 }
+}

@@ -24,7 +24,7 @@ export default function Footer() {
           <div className={label}>שעות</div>
           {hours.display.map((row) => (
             <div key={row.label}>
-              {row.label} {row.value}
+              {row.label} <span dir="ltr" className="inline-block">{row.value}</span>
             </div>
           ))}
         </div>
@@ -39,7 +39,7 @@ export default function Footer() {
           </a>
           {" · "}
           <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className="underline">
-            @{site.instagram.handle}
+            <span dir="ltr" className="inline-block">@{site.instagram.handle}</span>
           </a>
         </div>
       </div>
