@@ -25,7 +25,7 @@ export default function AboutPage() {
           {about.stats.map((s) => (
             <div key={s.label}>
               <dd className="text-4xl font-extralight">{s.value}</dd>
-              <dt className="text-[11px] tracking-[0.16em] text-muted">{s.label}</dt>
+              <dt className="text-[11px] tracking-[0.16em] text-muted font-normal">{s.label}</dt>
             </div>
           ))}
         </dl>

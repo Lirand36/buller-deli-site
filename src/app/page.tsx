@@ -7,6 +7,7 @@ import Marquee from "@/components/Marquee";
 import Carousel from "@/components/Carousel";
 import CategoryCard from "@/components/CategoryCard";
 import { Button } from "@/components/Button";
+import VisitBand from "@/components/VisitBand";
 import SplitWords from "@/components/SplitWords";
 import ParallaxImage from "@/components/ParallaxImage";
 import { getImage, menuCategories, menuNote } from "@/lib/content";
@@ -18,8 +19,9 @@ export default function Home() {
 
   return (
     <>
-      <section className="grid min-h-[600px] md:grid-cols-2">
-        <div className="flex flex-col justify-center bg-sand px-8 py-16 md:px-16 lg:px-24">
+      <section className="grid min-h-[540px] md:grid-cols-2">
+        <div className="flex flex-col justify-center bg-sand px-8 py-14 md:px-16 lg:px-24">
+          <span aria-hidden className="enter mb-6 block h-1 w-12 bg-brand-yellow" />
           <p className="enter text-xs font-medium tracking-[0.22em] text-muted">
             {site.address.street} · {site.address.city}
           </p>
@@ -32,9 +34,9 @@ export default function Home() {
           <div className="enter" style={{ "--d": "950ms" } as CSSProperties}>
             <div className="flex flex-wrap gap-3">
               <Button href="/menu">מה אוכלים?</Button>
-              <Link href="/visit" className="inline-block border border-ink px-7 py-[13px] text-xs font-bold tracking-[0.18em] transition-colors hover:bg-ink hover:text-cream">
+              <Button variant="outline" href="/visit">
                 איך מגיעים
-              </Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -74,7 +76,7 @@ export default function Home() {
             {about.stats.slice(0, 2).map((s) => (
               <div key={s.label}>
                 <dd className="text-4xl font-extralight">{s.value}</dd>
-                <dt className="text-[11px] tracking-[0.16em] text-muted">{s.label}</dt>
+                <dt className="text-[11px] tracking-[0.16em] text-muted font-normal">{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -92,7 +94,7 @@ export default function Home() {
           <h2 id="gallery-heading" aria-label="רגעים מבולר" className="text-4xl font-extralight tracking-[0.04em]">
             <SplitWords text="רגעים מבולר" mode="scroll" />
           </h2>
-          <Link href="/gallery" className="text-xs font-bold tracking-[0.18em] underline">
+          <Link href="/gallery" className="inline-flex min-h-11 items-center text-xs font-bold tracking-[0.18em] underline">
             לכל התמונות
           </Link>
         </div>
@@ -104,6 +106,8 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <VisitBand />
     </>
   );
 }

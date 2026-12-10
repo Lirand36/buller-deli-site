@@ -9,7 +9,7 @@ export default function CategoryCard({ category }: { category: MenuCategory }) {
       href={`/menu#${category.id}`}
       className="group block w-[78vw] shrink-0 snap-start sm:w-[300px]"
     >
-      <div className="relative h-[380px] overflow-hidden bg-sand">
+      <div className={`relative h-[380px] overflow-hidden ${img ? "bg-sand" : "bg-brand-yellow"}`}>
         {img ? (
           <Image
             src={img.src}
@@ -19,13 +19,13 @@ export default function CategoryCard({ category }: { category: MenuCategory }) {
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center p-8 text-center text-3xl font-extralight leading-snug tracking-[0.03em]">
+          <div className="flex h-full items-center justify-center p-8 text-center text-4xl font-light leading-snug tracking-[0.03em] text-ink">
             {category.title}
           </div>
         )}
       </div>
-      <div className="mt-4 text-[17px] font-normal tracking-wide">{category.title}</div>
-      <div className="mt-1.5 text-xs leading-7 tracking-[0.08em] text-muted">{category.tagline}</div>
+      {img && <div className="mt-4 text-[17px] font-normal tracking-wide">{category.title}</div>}
+      <div className={`${img ? "mt-1.5" : "mt-4"} text-xs leading-7 tracking-[0.08em] text-muted font-normal`}>{category.tagline}</div>
     </Link>
   );
 }
