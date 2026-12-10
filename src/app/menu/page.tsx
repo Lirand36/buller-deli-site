@@ -42,7 +42,7 @@ export default function MenuPage() {
       </div>
 
       <div className="mx-auto max-w-[1100px] px-6 pb-4 pt-14 text-center md:px-16">
-        <p className="mb-6 text-sm">למחירים ולזמינות היום – התקשרו או שלחו לנו וואטסאפ.</p>
+        <p className="mb-6 text-sm">רוצים לדעת מה יש היום ומה המחיר? שלחו וואטסאפ או התקשרו</p>
         <ContactButtons className="justify-center" />
       </div>
     </>

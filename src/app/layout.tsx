@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
     : undefined,
   title: {
-    default: `מאפיית בולר – לחמים, מאפים וקפה איכותי ביקנעם עילית`,
+    default: "בולר – בית קפה ומאפייה ביקנעם עילית | ארוחות בוקר, כריכים וקפה",
     template: `%s · בולר`,
   },
-  description: `${site.tagline} ב${site.address.city}. ארוחות בוקר, סנדוויצ׳ים, מאפים טריים וקפה. ${site.address.street}, ${site.address.city}.`,
+  description: `ארוחות בוקר, כריכים, מאפים, עוגיות וקפה איכותי בפינה נעימה ב${site.address.city}. ${site.address.street}, פתוחים מ־7:30.`,
   robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 

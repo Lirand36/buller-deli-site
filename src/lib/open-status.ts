@@ -48,11 +48,11 @@ export function getOpenStatus(now: Date, hours: Hours): OpenStatus {
       const state = close - minutes <= CLOSING_SOON_MINUTES ? "closing-soon" : "open";
       return {
         state,
-        text: state === "closing-soon" ? `נסגר בקרוב · עד ${today.close}` : `פתוח עכשיו · עד ${today.close}`,
+        text: state === "closing-soon" ? `נסגרים בקרוב · עד ${today.close}` : `פתוח עכשיו · עד ${today.close}`,
       };
     }
     if (minutes < open) {
-      return { state: "closed", text: `סגור · נפתח היום ב־${today.open}` };
+      return { state: "closed", text: `סגור עכשיו · נפתחים היום ב־${today.open}` };
     }
   }
 
@@ -61,7 +61,7 @@ export function getOpenStatus(now: Date, hours: Hours): OpenStatus {
     const slot = slotFor(nextDay, hours);
     if (slot) {
       const when = offset === 1 ? "מחר" : `ביום ${WEEKDAYS[nextDay]}`;
-      return { state: "closed", text: `סגור · נפתח ${when} ב־${slot.open}` };
+      return { state: "closed", text: `סגור עכשיו · נפתחים ${when} ב־${slot.open}` };
     }
   }
   return { state: "closed", text: "סגור" };

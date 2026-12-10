@@ -2,18 +2,43 @@
   "name": "בּוּלֶר",
   "nameLatin": "Buller",
   "tagline": "דלי · מאפייה · קפיטריה",
-  "headline": "קפה של בוקר",
-  "address": { "street": "הגיא 8", "city": "יקנעם עילית" },
-  "phone": { "display": "054-684-9649", "tel": "+972546849649" },
+  "headline": "בואו לשבת, הקפה בדרך.",
+  "address": {
+    "street": "הגיא 8",
+    "city": "יקנעם עילית"
+  },
+  "phone": {
+    "display": "054-684-9649",
+    "tel": "+972546849649"
+  },
   "whatsapp": "972546849649",
-  "instagram": { "handle": "buller_deli", "url": "https://www.instagram.com/buller_deli" },
+  "instagram": {
+    "handle": "buller_deli",
+    "url": "https://www.instagram.com/buller_deli"
+  },
   "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%D7%94%D7%92%D7%99%D7%90%208%2C%20%D7%99%D7%A7%D7%A0%D7%A2%D7%9D%20%D7%A2%D7%99%D7%9C%D7%99%D7%AA",
-  "rating": { "value": 4.8, "count": 174 },
+  "rating": {
+    "value": 4.8,
+    "count": 174
+  },
   "copyrightYear": 2026,
   "nav": [
-    { "label": "תפריט", "href": "/menu" },
-    { "label": "גלריה", "href": "/gallery" },
-    { "label": "הסיפור", "href": "/about" },
-    { "label": "ביקור", "href": "/visit" }
-  ]
+    {
+      "label": "תפריט",
+      "href": "/menu"
+    },
+    {
+      "label": "גלריה",
+      "href": "/gallery"
+    },
+    {
+      "label": "הסיפור",
+      "href": "/about"
+    },
+    {
+      "label": "ביקור",
+      "href": "/visit"
+    }
+  ],
+  "whatsappMessage": "היי, אשמח לשמוע מה יש היום בבולר."
 }

@@ -6,7 +6,7 @@ import Marquee from "@/components/Marquee";
 import Carousel from "@/components/Carousel";
 import CategoryCard from "@/components/CategoryCard";
 import { Button } from "@/components/Button";
-import { getImage, menuCategories } from "@/lib/content";
+import { getImage, menuCategories, menuNote } from "@/lib/content";
 
 export default function Home() {
   const hero = getImage("interior");
@@ -24,10 +24,15 @@ export default function Home() {
             {site.headline}
           </h1>
           <p className="mb-8 max-w-sm text-base">
-            ארוחות בוקר, סנדוויצ׳ים, מאפים טריים וקפה כמו שצריך. פתוחים לכם מ־7:30.
+            מ־7:30 בבוקר: ארוחות בוקר, כריכים, מאפים, עוגיות וקפה טוב, בפינה נעימה ביקנעם עילית.
           </p>
           <div>
-            <Button href="/menu">לתפריט</Button>
+            <div className="flex flex-wrap gap-3">
+              <Button href="/menu">מה אוכלים?</Button>
+              <Link href="/visit" className="inline-block border border-ink px-7 py-[13px] text-xs font-bold tracking-[0.18em] transition-colors hover:bg-ink hover:text-cream">
+                איך מגיעים
+              </Link>
+            </div>
           </div>
         </div>
         <div className="relative min-h-[420px] md:min-h-0">
@@ -42,7 +47,7 @@ export default function Home() {
           <h2 id="menu-heading" className="mb-4 text-4xl font-extralight leading-tight tracking-[0.04em]">
             מה יש אצלנו על הדלפק
           </h2>
-          <p className="mb-7 text-sm text-muted">למחירים ולזמינות היום – התקשרו או שלחו וואטסאפ.</p>
+          <p className="mb-7 text-sm text-muted">{menuNote}</p>
           <Button href="/menu">לכל התפריט</Button>
         </div>
         <div className="min-w-0 flex-1 basis-full lg:basis-0">

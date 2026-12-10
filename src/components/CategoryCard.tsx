@@ -4,7 +4,6 @@ import { getImage, type MenuCategory } from "@/lib/content";
 
 export default function CategoryCard({ category }: { category: MenuCategory }) {
   const img = category.image ? getImage(category.image) : null;
-  const summary = category.items.map((i) => i.name).slice(0, 3).join(" · ");
   return (
     <Link
       href={`/menu#${category.id}`}
@@ -26,7 +25,7 @@ export default function CategoryCard({ category }: { category: MenuCategory }) {
         )}
       </div>
       <div className="mt-4 text-[17px] font-normal tracking-wide">{category.title}</div>
-      <div className="mt-1.5 text-xs leading-7 tracking-[0.08em] text-muted">{summary}</div>
+      <div className="mt-1.5 text-xs leading-7 tracking-[0.08em] text-muted">{category.tagline}</div>
     </Link>
   );
 }

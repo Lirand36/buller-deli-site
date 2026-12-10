@@ -12,7 +12,7 @@ export default function GalleryPage() {
   return (
     <>
       <PageHeading eyebrow="גלריה" title="רגעים מבולר">
-        תמונות מהמקום ומהמנות.
+        קצת מהמקום, קצת מהצלחות.
       </PageHeading>
       <GalleryGrid images={galleryImages} />
     </>

@@ -14,6 +14,7 @@ export function getImage(id: string): SiteImage {
 export type MenuCategory = {
   id: string;
   title: string;
+  tagline: string;
   image?: string;
   items: { name: string; description?: string }[];
 };

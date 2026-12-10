@@ -28,7 +28,7 @@ export default function VisitPage() {
             <br />
             {site.address.city}
           </p>
-          <ExternalButton href={site.mapsUrl}>ניווט</ExternalButton>
+          <ExternalButton href={site.mapsUrl}>ניווט למקום</ExternalButton>
         </section>
         <section>
           <h2 className={label}>שעות פתיחה</h2>

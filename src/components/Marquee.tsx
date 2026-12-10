@@ -1,6 +1,6 @@
 import site from "@/content/site.json";
 
-const text = `פתוחים מ־7:30 · ${site.address.street}, ${site.address.city} · ${site.headline} ·`;
+const text = `פתוחים מ־7:30 · קפה טוב · מאפים מהתנור · כריכים · עוגיות · ${site.address.street}, ${site.address.city} ·`;
 
 /** Decorative yellow ticker. Information is repeated elsewhere, so it is hidden from assistive tech. */
 export default function Marquee() {

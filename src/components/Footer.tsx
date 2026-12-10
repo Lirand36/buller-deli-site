@@ -1,6 +1,7 @@
 import Link from "next/link";
 import site from "@/content/site.json";
 import hours from "@/content/hours.json";
+import { whatsappUrl } from "@/lib/links";
 
 const label = "text-[11px] font-bold tracking-[0.2em]";
 
@@ -34,7 +35,7 @@ export default function Footer() {
             {site.phone.display}
           </a>
           <br />
-          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="underline">
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline">
             וואטסאפ
           </a>
           {" · "}
