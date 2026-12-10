@@ -55,7 +55,7 @@ export default function GalleryGrid({ images }: { images: SiteImage[] }) {
     <>
       <ul className="mx-auto grid max-w-[1440px] grid-cols-1 gap-5 px-6 sm:grid-cols-2 md:px-16 lg:grid-cols-3">
         {images.map((img, i) => (
-          <li key={img.src} className={i % 3 === 1 ? "lg:mt-10" : ""}>
+          <li key={img.src} className={`reveal-img ${i % 3 === 1 ? "lg:mt-10" : ""}`}>
             <button
               type="button"
               aria-label={`הגדלת תמונה: ${img.alt}`}

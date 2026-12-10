@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeading from "@/components/PageHeading";
+import SplitWords from "@/components/SplitWords";
 import ContactButtons from "@/components/ContactButtons";
 import { menuCategories, menuNote } from "@/lib/content";
 
@@ -26,10 +27,10 @@ export default function MenuPage() {
       <div className="mx-auto max-w-[1100px] px-6 md:px-16">
         {menuCategories.map((c) => (
           <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-6 border-b border-line py-14">
-            <h2 id={`${c.id}-title`} className="mb-8 text-3xl font-extralight tracking-[0.04em] md:text-4xl">
-              {c.title}
+            <h2 id={`${c.id}-title`} aria-label={c.title} className="mb-8 text-3xl font-extralight tracking-[0.04em] md:text-4xl">
+              <SplitWords text={c.title} mode="scroll" />
             </h2>
-            <ul className="grid gap-x-16 gap-y-6 md:grid-cols-2">
+            <ul className="reveal grid gap-x-16 gap-y-6 md:grid-cols-2">
               {c.items.map((item) => (
                 <li key={item.name}>
                   <div className="text-lg font-normal">{item.name}</div>

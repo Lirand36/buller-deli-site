@@ -60,3 +60,79 @@ body {
     animation: none;
   }
 }
+
+/* ---- Motion ----
+   Everything is opt-in via prefers-reduced-motion: no-preference, so users who reduce motion
+   (and browsers without scroll-driven animations) simply see the final state. */
+.word {
+  display: inline-block;
+  /* clip (not hidden): hidden would make this a scroll container and break view() timelines */
+  overflow: clip;
+  vertical-align: top;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.word > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes word-in {
+    from { transform: translateY(110%); }
+    to { transform: none; }
+  }
+  @keyframes zoom-out {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes img-reveal {
+    from { clip-path: inset(9% 6% 9% 6%); opacity: 0.55; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+  @keyframes parallax {
+    from { transform: translateY(-4%) scale(1.08); }
+    to { transform: translateY(4%) scale(1.08); }
+  }
+  @keyframes page-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .page-in { animation: page-in 0.45s ease-out backwards; }
+  .enter {
+    animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .word-load {
+    animation: word-in 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--base, 0ms) + var(--i, 0) * 90ms);
+  }
+  .zoom-in { animation: zoom-out 2.4s ease-out backwards; }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .reveal-img {
+      animation: img-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .word-scroll {
+      animation: word-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 5%) entry calc(55% + var(--i, 0) * 5%);
+    }
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}

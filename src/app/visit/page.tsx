@@ -21,7 +21,7 @@ export default function VisitPage() {
       </PageHeading>
 
       <div className="mx-auto grid max-w-[1100px] gap-12 px-6 py-12 md:grid-cols-3 md:px-16">
-        <section>
+        <section className="reveal">
           <h2 className={label}>כתובת</h2>
           <p className="mb-5 text-lg">
             {site.address.street},
@@ -30,7 +30,7 @@ export default function VisitPage() {
           </p>
           <ExternalButton href={site.mapsUrl}>ניווט למקום</ExternalButton>
         </section>
-        <section>
+        <section className="reveal">
           <h2 className={label}>שעות פתיחה</h2>
           <dl className="space-y-1 text-lg">
             {hours.display.map((row) => (
@@ -41,7 +41,7 @@ export default function VisitPage() {
             ))}
           </dl>
         </section>
-        <section>
+        <section className="reveal">
           <h2 className={label}>צרו קשר</h2>
           <p className="mb-5 text-lg">
             <a href={`tel:${site.phone.tel}`} dir="ltr" className="inline-block">

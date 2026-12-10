@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import about from "@/content/about.json";
 import { Button } from "@/components/Button";
 import { getImage } from "@/lib/content";
+import SplitWords from "@/components/SplitWords";
+import ParallaxImage from "@/components/ParallaxImage";
 
 export const metadata: Metadata = {
   title: "הסיפור שלנו",
@@ -14,11 +15,13 @@ export default function AboutPage() {
   return (
     <section className="grid md:grid-cols-2">
       <div className="flex flex-col justify-center px-8 py-16 md:px-16 lg:px-24">
-        <p className="text-xs font-medium tracking-[0.22em] text-muted">הסיפור שלנו</p>
-        <h1 className="mb-6 mt-4 text-4xl font-extralight leading-[1.1] tracking-[0.03em] md:text-6xl">{about.title}</h1>
-        <p className="mb-8 max-w-md text-base">{about.story}</p>
-        <p className="mb-10 max-w-md text-base">{about.visitNote}</p>
-        <dl className="mb-10 flex flex-wrap gap-10">
+        <p className="enter text-xs font-medium tracking-[0.22em] text-muted">הסיפור שלנו</p>
+        <h1 aria-label={about.title} className="mb-6 mt-4 text-4xl font-extralight leading-[1.1] tracking-[0.03em] md:text-6xl">
+          <SplitWords text={about.title} base={100} />
+        </h1>
+        <p className="enter mb-8 max-w-md text-base" style={{ "--d": "600ms" } as React.CSSProperties}>{about.story}</p>
+        <p className="enter mb-10 max-w-md text-base" style={{ "--d": "750ms" } as React.CSSProperties}>{about.visitNote}</p>
+        <dl className="reveal mb-10 flex flex-wrap gap-10">
           {about.stats.map((s) => (
             <div key={s.label}>
               <dd className="text-4xl font-extralight">{s.value}</dd>
@@ -26,12 +29,12 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
-        <div>
+        <div className="reveal">
           <Button href="/visit">איך מגיעים</Button>
         </div>
       </div>
       <div className="relative min-h-[460px] bg-sand md:order-first md:min-h-[640px]">
-        <Image src={img.src} alt={img.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <ParallaxImage image={img} priority zoom sizes="(min-width: 768px) 50vw, 100vw" />
       </div>
     </section>
   );
